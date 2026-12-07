@@ -1,7 +1,11 @@
 """GMM-related utility functions."""
+from __future__ import annotations
+
 import numpy as np
-from sklearn.mixture import GaussianMixture
-from typing import Dict, List, Any
+from typing import TYPE_CHECKING, Dict, List, Any
+
+if TYPE_CHECKING:
+    from sklearn.mixture import GaussianMixture
 
 def generate_synthetic_gmm_data(components: List[Dict[str, Any]],
                                 shuffle: bool = True,
