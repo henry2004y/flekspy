@@ -15,6 +15,24 @@ class _FakeParticle(AMReXParticle):
         self._rdata = np.array([[1.0], [2.0], [3.0]])
         self.header = SimpleNamespace(real_component_names=["x"])
 
+def test_amrexparticle_import_without_sklearn():
+    """Importing flekspy must work in a fresh process without scikit-learn."""
+    import subprocess
+
+    script = (
+        "import sys\n"
+        "sys.modules['sklearn'] = None\n"
+        "sys.modules['sklearn.mixture'] = None\n"
+        "from flekspy.amrex.particle_data import AMReXParticle\n"
+        "import flekspy.util.gmm\n"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", script],
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert result.returncode == 0, result.stderr    
 
 def test_fit_gmm_without_sklearn_raises_helpful_error(monkeypatch):
     # A None entry in sys.modules makes `import sklearn...` raise ImportError
