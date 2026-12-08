@@ -30,6 +30,24 @@ Python package for processing [FLEKS](https://github.com/SWMFsoftware/FLEKS) (FL
 python -m pip install flekspy
 ```
 
+### Optional dependencies
+
+`flekspy` has a minimal core install. Additional features are available through optional extras:
+
+| Extra | Install command | Provides |
+|-------|-----------------|----------|
+| `plot` | `python -m pip install 'flekspy[plot]'` | Matplotlib and SciPy plotting |
+| `yt` | `python -m pip install 'flekspy[yt]'` | yt-based visualization |
+| `ml` | `python -m pip install 'flekspy[ml]'` | scikit-learn (GMM fitting of particle data) |
+| `hdf5` | `python -m pip install 'flekspy[hdf5]'` | HDF5 file reading via h5py |
+| `pyvista` | `python -m pip install 'flekspy[pyvista]'` | PyVista mesh reader |
+
+To install everything at once:
+
+```bash
+python -m pip install 'flekspy[plot,yt,ml,hdf5,pyvista]'
+```
+
 ## Usage
 
 `flekspy` can load files generated from FLEKS.

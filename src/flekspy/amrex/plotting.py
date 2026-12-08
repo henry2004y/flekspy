@@ -1,9 +1,12 @@
+from __future__ import annotations
 import numpy as np
 import logging
-from typing import List, Tuple, Optional, Any, Union, Callable
+from typing import TYPE_CHECKING, List, Tuple, Optional, Any, Union, Callable
 from matplotlib.figure import Figure
 from matplotlib.axes import Axes
-from sklearn.mixture import GaussianMixture
+
+if TYPE_CHECKING:
+    from sklearn.mixture import GaussianMixture
 
 logger = logging.getLogger(__name__)
 
@@ -762,7 +765,7 @@ class AMReXPlottingMixin:
 
     def plot_gmm_fit(
         self,
-        gmm: GaussianMixture,
+        gmm: "GaussianMixture",
         x_variable: str = None,
         y_variable: str = None,
         ax: Optional[Axes] = None,

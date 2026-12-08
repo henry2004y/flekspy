@@ -613,7 +613,13 @@ class AMReXParticle(AMReXPlottingMixin):
         if resample_indices is not None:
             data = data[resample_indices]
 
-        from sklearn.mixture import GaussianMixture
+        try:
+            from sklearn.mixture import GaussianMixture
+        except ImportError as e:
+            raise ImportError(
+                "scikit-learn is required for GMM fitting. "
+                "Install it with: pip install 'flekspy[ml]'"
+            ) from e
 
         # --- 5. Fit GMM ---
         gmm = GaussianMixture(n_components=n_components, random_state=0)
